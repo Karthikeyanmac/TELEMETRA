@@ -8,6 +8,10 @@ The project explores how video-based workflows can make process documentation mo
 
 ![Project Demo](https://github.com/Karthikeyanmac/TELEMETRA/blob/main/Telemetra%20project%20demonstration%20video.mp4)
 
+### Main Dashboard
+
+![TELEMETRA Dashboard](docs/screenshots/telemetra-home.png)
+
 ## 🌌 About the Name
 
 I named it **TELEMETRA**, inspired by the concept of telemetry — capturing information and transforming it into meaningful knowledge.
