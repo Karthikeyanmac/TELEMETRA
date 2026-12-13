@@ -1,0 +1,1098 @@
+
+/* =========================================
+   TELEMETRA - PROFESSIONAL UI
+   From Video to Knowledge
+========================================= */
+
+/* Global page reset */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Main application */
+.sop-agent {
+  --sop-bg: radial-gradient(
+  ellipse at 50% 0%,
+  #1f3a33 0%,
+  #171c1f 40%,
+  #0f1214 100%
+);
+  --sop-surface: #101f32;
+  --sop-surface-2: #172b42;
+  --sop-border: #263d56;
+
+  --sop-text: #edf4fb;
+  --sop-muted: #91a6bd;
+
+  --sop-accent: #398fe5;
+  --sop-accent-hover: #55a7f5;
+
+  --sop-teal: #43d6b0;
+  --sop-danger: #ff8585;
+  --sop-ok: #43d6a0;
+
+  --sop-radius: 14px;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 36px clamp(20px, 5vw, 80px) 55px;
+
+  background: var(--sop-bg);
+
+  color: var(--sop-text);
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 32px;
+}
+
+.sop-agent *,
+.sop-agent *::before,
+.sop-agent *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.sop-hero {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 14px 0 8px;
+}
+
+.sop-hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  color: #ffffff;
+}
+
+.sop-hero__greet {
+  margin: 16px 0 20px;
+  color: var(--sop-teal);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.sop-hero__sub {
+  max-width: 1200px;
+  margin: 0;
+  color: var(--sop-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+/* =========================================
+   PROCESS PIPELINE
+========================================= */
+
+.sop-pipeline {
+  list-style: none;
+  margin: 0 auto;
+  padding: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: 1050px;
+}
+
+.sop-pipeline__item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--sop-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.sop-pipeline__node {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--sop-surface);
+  border: 1px solid var(--sop-border);
+
+  color: var(--sop-teal);
+  transition: all 0.2s ease;
+}
+
+.sop-pipeline__node.is-hero {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-top: -9px;
+}
+
+.sop-pipeline__item.is-active .sop-pipeline__node {
+  background: var(--sop-accent);
+  border-color: var(--sop-accent);
+  color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(57, 143, 229, 0.16);
+}
+
+.sop-pipeline__item.is-done .sop-pipeline__node {
+  border-color: var(--sop-teal);
+  color: var(--sop-teal);
+  background: rgba(67, 214, 176, 0.09);
+}
+
+.sop-pipeline__item.is-active,
+.sop-pipeline__item.is-done {
+  color: var(--sop-text);
+}
+
+.sop-pipeline__link {
+  position: absolute;
+  top: 27px;
+  left: calc(50% + 40px);
+  width: calc(100% - 80px);
+  border-top: 1px solid var(--sop-border);
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
+
+.sop-panel {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+
+  padding: clamp(18px, 2.5vw, 32px);
+
+  border: 1px solid var(--sop-border);
+  border-radius: 18px;
+
+  background: rgba(13, 29, 47, 0.88);
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+/* =========================================
+   VIDEO UPLOAD AREA
+========================================= */
+
+.sop-drop {
+  min-height: 390px;
+
+  border: 1px dashed #36536f;
+  border-radius: var(--sop-radius);
+
+  background: linear-gradient(
+    145deg,
+    #12243a,
+    #0e1d30
+  );
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 30px;
+  text-align: center;
+
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sop-drop.is-over {
+  border-color: var(--sop-accent);
+  background: rgba(57, 143, 229, 0.10);
+}
+
+.sop-drop.has-file {
+  border-style: solid;
+  border-color: rgba(67, 214, 176, 0.45);
+}
+
+.sop-drop__icon {
+  width: 68px;
+  height: 68px;
+
+  border-radius: 20px;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(57, 143, 229, 0.12);
+  color: var(--sop-accent);
+
+  margin-bottom: 12px;
+}
+
+.sop-drop__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--sop-text);
+  overflow-wrap: anywhere;
+}
+
+.sop-drop__hint {
+  margin: 0;
+  color: var(--sop-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.sop-drop__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.sop-drop__error {
+  margin: 12px 0 0;
+  color: var(--sop-danger);
+  font-size: 0.82rem;
+}
+
+/* =========================================
+   SOP SETTINGS
+========================================= */
+
+.sop-settings {
+  min-width: 0;
+  padding: 8px 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.sop-settings__heading {
+  margin: 0 0 3px;
+  color: var(--sop-text);
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.sop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sop-field label,
+.sop-field__label {
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--sop-muted);
+}
+
+.sop-field__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sop-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sop-input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+
+  padding: 0 13px;
+
+  border-radius: 9px;
+  border: 1px solid var(--sop-border);
+
+  background: #0d1c2e;
+  color: var(--sop-text);
+
+  font: inherit;
+  font-size: 0.86rem;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sop-input:focus {
+  outline: none;
+  border-color: var(--sop-accent);
+  box-shadow: 0 0 0 3px rgba(57, 143, 229, 0.12);
+}
+
+.sop-input::placeholder {
+  color: #71869e;
+  font-style: normal;
+}
+
+.sop-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Title mode selector */
+
+.sop-seg {
+  display: inline-flex;
+  background: #0d1c2e;
+  border: 1px solid var(--sop-border);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.sop-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--sop-muted);
+
+  font: inherit;
+  font-size: 0.76rem;
+
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+
+  transition: all 0.2s;
+}
+
+.sop-seg button.is-on {
+  background: var(--sop-accent);
+  color: #ffffff;
+}
+
+/* Settings chips */
+
+.sop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.sop-chip {
+  border: 1px solid var(--sop-border);
+  background: #102137;
+
+  color: var(--sop-muted);
+
+  font: inherit;
+  font-size: 0.77rem;
+  font-weight: 500;
+
+  padding: 9px 14px;
+  border-radius: 999px;
+
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sop-chip:hover {
+  border-color: var(--sop-accent);
+  color: var(--sop-text);
+}
+
+.sop-chip.is-on {
+  background: rgba(57, 143, 229, 0.16);
+  border-color: var(--sop-accent);
+  color: #d7eaff;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.sop-btn {
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+
+  border-radius: 9px;
+  padding: 11px 19px;
+
+  cursor: pointer;
+  border: 1px solid transparent;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.sop-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.sop-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sop-btn--primary {
+  background: var(--sop-accent);
+  color: #ffffff;
+}
+
+.sop-btn--primary:not(:disabled):hover {
+  background: var(--sop-accent-hover);
+}
+
+.sop-btn--ghost {
+  background: transparent;
+  border-color: var(--sop-border);
+  color: var(--sop-text);
+}
+
+.sop-btn--ghost:hover:not(:disabled) {
+  border-color: var(--sop-accent);
+  background: rgba(57, 143, 229, 0.08);
+}
+
+.sop-btn--link {
+  background: none;
+  color: var(--sop-teal);
+  padding-inline: 4px;
+}
+
+.sop-btn--lg {
+  padding: 13px 28px;
+  font-size: 0.9rem;
+}
+
+.sop-agent :focus-visible {
+  outline: 2px solid #8cc4ff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   FOOTER AND GENERATION STATUS
+========================================= */
+
+.sop-footer {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.sop-footer__note {
+  margin-right: auto;
+  color: var(--sop-muted);
+  font-size: 0.84rem;
+}
+
+.sop-footer__btns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sop-status {
+  flex: 1;
+  min-width: 240px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  font-size: 0.85rem;
+}
+
+.sop-status p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sop-status.is-error {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--sop-danger);
+}
+
+.sop-status.is-done {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--sop-ok);
+}
+
+.sop-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sop-surface-2);
+  overflow: hidden;
+}
+
+.sop-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--sop-accent),
+    var(--sop-teal)
+  );
+  border-radius: inherit;
+  transition: width 0.4s;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1000px) {
+  .sop-agent {
+    padding: 28px 24px 42px;
+  }
+
+  .sop-panel {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .sop-drop {
+    min-height: 350px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 720px) {
+  .sop-agent {
+    padding: 22px 15px 35px;
+    gap: 24px;
+  }
+
+  .sop-hero {
+    text-align: center;
+  }
+
+  .sop-hero h1 {
+    font-size: 2rem;
+  }
+
+  .sop-hero__sub {
+    margin: 0 auto;
+    font-size: 0.85rem;
+  }
+
+  .sop-pipeline__item {
+    font-size: 0.65rem;
+    gap: 8px;
+  }
+
+  .sop-pipeline__node {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+  }
+
+  .sop-pipeline__node.is-hero {
+    width: 55px;
+    height: 55px;
+    margin-top: -6px;
+  }
+
+  .sop-pipeline__link {
+    top: 22px;
+    left: calc(50% + 28px);
+    width: calc(100% - 56px);
+  }
+
+  .sop-panel {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 18px;
+  }
+
+  .sop-drop {
+    min-height: 280px;
+    padding: 22px 15px;
+  }
+
+  .sop-settings {
+    padding: 10px 4px;
+  }
+
+  .sop-grid-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .sop-footer {
+    align-items: stretch;
+  }
+
+  .sop-footer__btns {
+    width: 100%;
+  }
+
+  .sop-footer__btns .sop-btn {
+    flex: 1;
+  }
+
+  .sop-status.is-done {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 400px) {
+  .sop-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .sop-pipeline__item {
+    font-size: 0.58rem;
+  }
+
+  .sop-pipeline__node {
+    width: 37px;
+    height: 37px;
+  }
+
+  .sop-pipeline__node.is-hero {
+    width: 48px;
+    height: 48px;
+  }
+
+  .sop-pipeline__link {
+    top: 19px;
+    left: calc(50% + 25px);
+    width: calc(100% - 50px);
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .sop-agent * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   TELEMETRA – GRAPHITE + EMERALD SETTINGS
+========================================= */
+
+/* SOP Settings heading */
+.sop-settings__heading {
+  color: #6ee7b7;
+}
+
+/* Input fields */
+.sop-input {
+  background: #111518;
+  border-color: #36404a;
+  color: #e9eef0;
+}
+
+.sop-input:hover {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+.sop-input:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+/* Title mode selector */
+.sop-seg {
+  background: #111518;
+  border-color: #36404a;
+}
+
+.sop-seg button.is-on {
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: #03231a;
+}
+
+/* Settings option chips */
+.sop-chip {
+  background: #161b1f;
+  border-color: #36404a;
+  color: #aab5ba;
+}
+
+.sop-chip:hover {
+  border-color: #34d399;
+  color: #e9eef0;
+}
+
+.sop-chip.is-on {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+/* Keyboard focus */
+.sop-agent :focus-visible {
+  outline-color: #6ee7b7;
+}
+
+/* =========================================
+   PROCESS PIPELINE – EMERALD INDICATORS
+========================================= */
+
+/* Default process icon */
+.sop-pipeline__node {
+  background: linear-gradient(145deg, #272e34, #161b1f);
+  border-color: #36404a;
+  color: #6ee7b7;
+  transition: all 0.25s ease;
+}
+
+/* SVG icons */
+.sop-pipeline__node svg {
+  color: currentColor;
+  stroke: currentColor;
+}
+
+/* Active process */
+.sop-pipeline__item.is-active .sop-pipeline__node {
+  background: linear-gradient(145deg, #34d399, #059669);
+  border-color: #6ee7b7;
+  color: #03231a;
+  box-shadow:
+    0 0 0 5px rgba(16, 185, 129, 0.15),
+    0 0 24px rgba(16, 185, 129, 0.3);
+}
+
+/* Completed process */
+.sop-pipeline__item.is-done .sop-pipeline__node {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #34d399;
+  color: #6ee7b7;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.12);
+}
+
+/* Active and completed labels */
+.sop-pipeline__item.is-active,
+.sop-pipeline__item.is-done {
+  color: #e9eef0;
+}
+
+/* Pipeline connecting line */
+.sop-pipeline__link {
+  border-top-color: rgba(52, 211, 153, 0.35);
+}
+
+.sop-pipeline__item.is-done .sop-pipeline__link {
+  border-top-color: #10b981;
+}
+
+/* =========================================
+   TELEMETRA – GRAPHITE + EMERALD
+   Complete UI Colour Replacement
+========================================= */
+
+/* Main application background */
+.sop-agent {
+  --sop-bg: #111518;
+  --sop-surface: #1c2428;
+  --sop-accent: #10b981;
+  --sop-teal: #6ee7b7;
+  --sop-border: #36434a;
+  --sop-text: #e9eef0;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #263b34 0%,
+      #191f21 42%,
+      #101416 100%
+    );
+}
+
+/* Upload area */
+.sop-dropzone {
+  background: linear-gradient(145deg, #202a2e, #151b1e);
+  border-color: #46534f;
+  color: #e9eef0;
+}
+
+.sop-dropzone:hover {
+  border-color: #34d399;
+  background: linear-gradient(145deg, #253a32, #18221e);
+}
+
+/* Generate SOP */
+.sop-btn--primary {
+  background: linear-gradient(135deg, #6ee7b7, #059669);
+  color: #03231a;
+  border: 1px solid #34d399;
+  box-shadow: 0 5px 18px rgba(16, 185, 129, 0.22);
+}
+
+.sop-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a7f3d0, #10b981);
+  box-shadow: 0 7px 24px rgba(16, 185, 129, 0.35);
+}
+
+/* Browse Files and Download */
+.sop-btn--ghost {
+  background: linear-gradient(145deg, #272e34, #161b1f);
+  color: #6ee7b7;
+  border: 1px solid #46534f;
+}
+
+.sop-btn--ghost:hover:not(:disabled) {
+  background: #263b34;
+  border-color: #34d399;
+  color: #a7f3d0;
+}
+
+/* Settings fields */
+.sop-input,
+.sop-seg {
+  background: #111719;
+  border-color: #36434a;
+  color: #e9eef0;
+}
+
+.sop-input:focus {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* Settings option chips */
+.sop-chip {
+  background: #1b2225;
+  border-color: #36434a;
+  color: #b6c1c2;
+}
+
+.sop-chip.is-on {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+/* Process icons */
+.sop-pipeline__node {
+  background: linear-gradient(145deg, #272e34, #161b1f);
+  border-color: #46534f;
+  color: #6ee7b7;
+}
+
+.sop-pipeline__item.is-active .sop-pipeline__node {
+  background: linear-gradient(135deg, #34d399, #059669);
+  border-color: #6ee7b7;
+  color: #03231a;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.sop-pipeline__item.is-done .sop-pipeline__node {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+/* Focus indicators */
+.sop-agent :focus-visible {
+  outline-color: #6ee7b7;
+}
+
+/* =========================================
+   TELEMETRA – BLUE UI TO GRAPHITE + EMERALD
+========================================= */
+
+/* Video upload panel */
+.sop-dropzone {
+  background: linear-gradient(145deg, #1f302b, #171f1d);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+/* SOP Settings section */
+.sop-settings {
+  background: linear-gradient(145deg, #202a27, #171d1c);
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+/* AI Suggested / Manual selector */
+.sop-seg {
+  background: #151b19;
+  border-color: #364a40;
+}
+
+.sop-seg button.is-on {
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: #06251b;
+}
+
+/* Input fields and dropdowns */
+.sop-input,
+.sop-settings select {
+  background: #151b19;
+  border-color: #364a40;
+  color: #e9eef0;
+}
+
+/* Active options */
+.sop-chip.is-on {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+/* =========================================
+   TELEMETRA – VIDEO DROPZONE
+   Graphite + Emerald Theme
+========================================= */
+
+/* Main upload panel */
+.sop-agent .sop-drop {
+  background: linear-gradient(
+    145deg,
+    #202a27 0%,
+    #19221f 55%,
+    #151b19 100%
+  );
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #e9eef0;
+  transition: all 0.3s ease;
+}
+
+/* Drag-over state */
+.sop-agent .sop-drop.is-over {
+  background: linear-gradient(
+    145deg,
+    #263d33,
+    #1b2b24
+  );
+  border-color: #34d399;
+  box-shadow: inset 0 0 25px rgba(16, 185, 129, 0.12);
+}
+
+/* File selected state */
+.sop-agent .sop-drop.has-file {
+  background: linear-gradient(
+    145deg,
+    #202e28,
+    #171f1c
+  );
+  border-color: #34d399;
+}
+
+/* Upload icon background */
+.sop-agent .sop-drop__icon {
+  background: rgba(16, 185, 129, 0.13);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+/* Upload heading */
+.sop-agent .sop-drop__title {
+  color: #e9eef0;
+}
+
+/* Supporting text */
+.sop-agent .sop-drop__hint {
+  color: #aab8b1;
+}
+
+/* Browse Files button */
+.sop-agent .sop-drop .sop-btn--primary {
+  background: linear-gradient(135deg, #6ee7b7, #059669);
+  color: #03231a;
+  border: 1px solid #34d399;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+}
+
+.sop-agent .sop-drop .sop-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a7f3d0, #10b981);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Use sample video */
+.sop-agent .sop-drop .sop-btn--link {
+  color: #6ee7b7;
+}
+
+.sop-agent .sop-drop .sop-btn--link:hover:not(:disabled) {
+  color: #a7f3d0;
+}
+
+/* Remove video */
+.sop-agent .sop-drop .sop-btn--ghost {
+  background: #202a27;
+  border-color: #40534a;
+  color: #6ee7b7;
+}
+
+/* Validation error */
+.sop-agent .sop-drop__error {
+  color: #fca5a5;
+}
+
+/* =========================================
+   TELEMETRA – OUTER PANEL
+   Graphite + Emerald Theme
+========================================= */
+
+.sop-agent .sop-panel {
+  background: linear-gradient(
+    145deg,
+    #202a27 0%,
+    #1a2420 50%,
+    #151c19 100%
+  );
+
+  border: 1px solid rgba(52, 211, 153, 0.28);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(110, 231, 183, 0.05);
+}
