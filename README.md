@@ -10,7 +10,7 @@ The project explores how video-based workflows can make process documentation mo
 
 ## 🎬 Project Demonstration
 
-![Click here for Project Demo Video](https://github.com/Karthikeyanmac/TELEMETRA/blob/main/Telemetra%20project%20demonstration%20video.mp4)
+![Click here for Project Demo video](https://github.com/Karthikeyanmac/TELEMETRA/blob/main/Telemetra%20project%20demonstration%20video.mp4)
 
 ## 🌌 About the Name
 
