@@ -4,6 +4,8 @@
 
 The project explores how video-based workflows can make process documentation more organized and accessible.
 
+## 🎬 Project Demonstration
+
 ## 🌌 About the Name
 
 I named it **TELEMETRA**, inspired by the concept of telemetry — capturing information and transforming it into meaningful knowledge.
