@@ -4,13 +4,13 @@
 
 The project explores how video-based workflows can make process documentation more organized and accessible.
 
-### Main Dashboard
+### Dashboard
 
 ![TELEMETRA Dashboard](https://github.com/Karthikeyanmac/TELEMETRA/blob/main/Telemetra%20dashboard.jpg)
 
 ## 🎬 Project Demonstration
 
-![Project Demo](https://github.com/Karthikeyanmac/TELEMETRA/blob/main/Telemetra%20project%20demonstration%20video.mp4)
+![Click here for Project Demo](https://github.com/Karthikeyanmac/TELEMETRA/blob/main/Telemetra%20project%20demonstration%20video.mp4)
 
 ## 🌌 About the Name
 
